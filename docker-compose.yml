@@ -1,0 +1,10 @@
+services:
+  staging-api:
+    build: ./staging-api
+    image: black-october/reverted-commit-staging:1.0.0
+    ports:
+      - "5005:5005"
+    networks: [chall]
+networks:
+  chall:
+    driver: bridge
