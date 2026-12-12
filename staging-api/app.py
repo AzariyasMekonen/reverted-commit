@@ -117,6 +117,19 @@ def _record_decoy_hit(ip: str, marker: str, now: float) -> bool:
     return False
 
 
+@app.get("/")
+def index():
+    return jsonify(
+        service="nightfall-utils staging",
+        status="ok",
+        endpoints={
+            "health": "GET /health",
+            "challenge": "GET /v1/stage2/challenge",
+            "deploy_token": "POST /v1/stage2/deploy-token",
+        },
+    )
+
+
 @app.get("/health")
 def health():
     return jsonify(status="staging-ok", build="nightfall-utils staging 2.4.0")
